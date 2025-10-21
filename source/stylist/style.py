@@ -35,18 +35,17 @@ class Style(object):
         '''
         return [rule.__class__.__name__ for rule in self._rules]
 
-    def check(self,
-              source: stylist.source.SourceTree) -> List[stylist.issue.Issue]:
-        '''
+    def check(self, source: stylist.source.SourceTree) ->List[stylist.issue.Issue]:
+        """
         Applies every rule in this style to the parse tree.
 
         source Program source code as an stylist.source.Source derived
                object.
-        '''
-        logging.getLogger(__name__).info('Style: ' + self.__class__.__name__)
-        issues: List[stylist.issue.Issue] = []
+        """
+        issues = []
         for rule in self._rules:
-            issues.extend(rule.examine(source))
+            rule_issues = rule.check(source)
+            issues.extend(rule_issues)
         return issues
 
 
