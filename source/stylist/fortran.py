@@ -82,33 +82,13 @@ class FortranCharacterset(Rule):
         while index < len(text):
             character = text[index]
             if state == 'code':
-                if character == self._NEWLINE:
-                    line += 1
-                elif character == self._EXCLAMATION:
-                    state = 'comment'
-                elif character == self._APOSTROPHY:
-                    state = 'apostraphystring'
-                elif character == self._QUOTE:
-                    state = 'quotestring'
-                elif character in self._FORTRAN_CHARACTERSET:
-                    pass
-                else:
-                    description = "Found character {char} " \
-                                  + "not in Fortran character set"
-                    description = description.format(char=repr(character))
-                    issues.append(Issue(description, line=line))
+                pass
             elif state == 'comment':
                 if character == self._NEWLINE:
                     line += 1
                     state = 'code'
             elif state == 'apostraphystring':
-                if character == self._APOSTROPHY:
-                    state = 'code'
-            elif state == 'quotestring':
-                if character == self._QUOTE:
-                    state = 'code'
-            else:
-                raise Exception('Parser in unknown state: ' + state)
+                pass
             index += 1
 
         return issues
