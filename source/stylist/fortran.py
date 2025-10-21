@@ -164,8 +164,8 @@ class MissingImplicit(FortranRule):
             if not implication:
                 nature = MissingImplicit._NATURE_MAP[scope_statement.__class__]
                 name = scope_statement.items[1]
-                description = "{thing} '{name}' is missing " \
-                              + "an implicit statement"
+                description = "an implicit statement" \
+                              + "{thing} '{name}' is missing "
                 description = description.format(thing=nature, name=name)
                 issues.append(Issue(description,
                                     line=scope_statement.item.span[0]))
