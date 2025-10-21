@@ -14,13 +14,11 @@ class Issue(object):
     '''
     Holds details pertaining to an issue with the source.
     '''
-    def __init__(self,
-                 description: str,
-                 line: int = None,
-                 filename: str = None):
-        self._filename = filename
-        self._line = line
+    def __init__(self, description: str, line: int=None, filename: str=None):
+        """TODO: Implement this function"""
         self._description = description
+        self._line = line
+        self._filename = filename
 
     def __str__(self) -> str:
         string = ''
